@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GoAnimateRipper2.Managers;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics;
@@ -49,7 +50,8 @@ namespace GoAnimateRipper2
             "chowder",
             "domo",
             "underdog",
-            "vietnam"
+            "vietnam",
+            "yme"
         };
         private readonly String[] CC_THEME_LIST =
         {
@@ -73,6 +75,9 @@ namespace GoAnimateRipper2
         private static MainControl instance;
         //Publicly exposed control options
         //Set when start button pressed
+        
+        private ConfigManager configManager = new ConfigManager();
+
         public bool doDecryption;
         public bool doReEncryption;
         public bool doDecompile;
@@ -83,6 +88,7 @@ namespace GoAnimateRipper2
         public bool decImageOut;
         public bool overwriteFiles;
         public bool logErrorsOnly;
+        public bool localMode;
 
         public String themeId;
         public String domain;
@@ -137,11 +143,21 @@ namespace GoAnimateRipper2
             decImageOut = expPreview.Checked;
             overwriteFiles = ripRedundant.Checked;
             logErrorsOnly = logErrors.Checked;
+            localMode = localModeBox.Checked;
 
             themeId = themeIdInput.Text;
             domain = domainInput.Text;
             decryptionKey = encryptKey.Text;
             reEncryptionKey = reEncryptKey.Text;
+
+            if (localMode)
+            {
+                configManager.setDirectory(domain);
+            }
+            else
+            {
+                configManager.setDomain(domain);
+            }
 
             if (ffdecEnabled.Checked)
             {
@@ -188,6 +204,9 @@ namespace GoAnimateRipper2
             skipNonFlashCheckBox.Enabled = false;
             skipFlashCheckBox.Enabled = false;
             logErrors.Enabled = false;
+            localModeBox.Enabled = false;
+            themeCheck.Enabled = false;
+            CCCheck.Enabled = false;
         }
 
         /// <summary>
@@ -225,12 +244,15 @@ namespace GoAnimateRipper2
             skipNonFlashCheckBox.Enabled = true;
             skipFlashCheckBox.Enabled = true;
             logErrors.Enabled = true;
+            localModeBox.Enabled = true;
+            themeCheck.Enabled = true;
+            CCCheck.Enabled = true;
             return;
         }
 
         public MainControl()
         {
-            Debug.Assert(instance != null, "[MainControl.cs] There shouldn't ever be two of this class, something terribly wrong has happened!!!");
+            Debug.Assert(instance == null, "[MainControl.cs] Don't make more of this class.");
 
             InitializeComponent();
             instance = this;
@@ -258,6 +280,7 @@ namespace GoAnimateRipper2
             encryptKey.Items.AddRange(EncryptionManager.GetEncryptionKeys());
             reEncryptKey.Items.AddRange(EncryptionManager.GetEncryptionKeys());
             reEncryptKey.Items.Remove("(auto)");
+            domainInput.Text = configManager.getDomain();
         }
 
         //Quick way to bodge in the log actually being useful.
@@ -327,6 +350,22 @@ namespace GoAnimateRipper2
             else
             {
                 CCCheck.Checked = true;
+            }
+        }
+
+        private void localModeBox_CheckedChanged(object sender, EventArgs e)
+        {
+            if (localModeBox.Checked)
+            {
+                domainLabel.Text = "Directory:";
+                configManager.setDomain(domainInput.Text);
+                domainInput.Text = configManager.getDirectory();
+            }
+            else
+            {
+                domainLabel.Text = "Domain:";
+                configManager.setDirectory(domainInput.Text);
+                domainInput.Text = configManager.getDomain();
             }
         }
     }

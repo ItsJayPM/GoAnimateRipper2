@@ -56,6 +56,7 @@ namespace GoAnimateRipper2
             this.encryptionGroup = new System.Windows.Forms.GroupBox();
             this.logHistory = new System.Windows.Forms.RichTextBox();
             this.themeIdInput = new System.Windows.Forms.ComboBox();
+            this.localModeBox = new System.Windows.Forms.CheckBox();
             this.jpexsGroup.SuspendLayout();
             this.miscGroup.SuspendLayout();
             this.encryptionGroup.SuspendLayout();
@@ -136,23 +137,23 @@ namespace GoAnimateRipper2
             this.domainInput.Name = "domainInput";
             this.domainInput.Size = new System.Drawing.Size(698, 22);
             this.domainInput.TabIndex = 10;
-            this.domainInput.Text = "https://flashthemes.net/static/store/";
+            this.domainInput.Text = "temptemptemp";
             // 
             // themeCheck
             // 
             this.themeCheck.AutoSize = true;
             this.themeCheck.Location = new System.Drawing.Point(7, 77);
             this.themeCheck.Name = "themeCheck";
-            this.themeCheck.Size = new System.Drawing.Size(71, 20);
+            this.themeCheck.Size = new System.Drawing.Size(129, 20);
             this.themeCheck.TabIndex = 13;
-            this.themeCheck.Text = "Theme\r\n";
+            this.themeCheck.Text = "Standard Theme\r\n";
             this.themeCheck.UseVisualStyleBackColor = true;
             // 
             // CCCheck
             // 
             this.CCCheck.AutoSize = true;
             this.CCCheck.Checked = true;
-            this.CCCheck.Location = new System.Drawing.Point(81, 77);
+            this.CCCheck.Location = new System.Drawing.Point(149, 77);
             this.CCCheck.Name = "CCCheck";
             this.CCCheck.Size = new System.Drawing.Size(179, 20);
             this.CCCheck.TabIndex = 15;
@@ -365,12 +366,26 @@ namespace GoAnimateRipper2
             this.themeIdInput.Text = "family";
             this.themeIdInput.TextChanged += new System.EventHandler(this.themeIdInput_TextUpdate);
             // 
+            // localModeBox
+            // 
+            this.localModeBox.AutoSize = true;
+            this.localModeBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold);
+            this.localModeBox.Location = new System.Drawing.Point(666, 78);
+            this.localModeBox.Margin = new System.Windows.Forms.Padding(4);
+            this.localModeBox.Name = "localModeBox";
+            this.localModeBox.Size = new System.Drawing.Size(113, 21);
+            this.localModeBox.TabIndex = 28;
+            this.localModeBox.Text = "Local mode";
+            this.localModeBox.UseVisualStyleBackColor = true;
+            this.localModeBox.CheckedChanged += new System.EventHandler(this.localModeBox_CheckedChanged);
+            // 
             // MainControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Window;
             this.ClientSize = new System.Drawing.Size(788, 540);
+            this.Controls.Add(this.localModeBox);
             this.Controls.Add(this.themeIdInput);
             this.Controls.Add(this.logHistory);
             this.Controls.Add(this.encryptionGroup);
@@ -430,6 +445,7 @@ namespace GoAnimateRipper2
         private System.Windows.Forms.CheckBox logErrors;
         private System.Windows.Forms.RichTextBox logHistory;
         private System.Windows.Forms.ComboBox themeIdInput;
+        private System.Windows.Forms.CheckBox localModeBox;
     }
 }
 

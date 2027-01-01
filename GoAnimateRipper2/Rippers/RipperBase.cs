@@ -67,8 +67,9 @@ namespace GoAnimateRipper2
                 decompManager.RunFFDec();
                 if (mainControl.decOrganize) decompManager.ReorganizeAfterFFDec();
             }
-            //if (carryThemeId == null)
-            //{
+            
+                //if (carryThemeId == null)
+                //{
                 mainControl.ReturnWithMessage("The proceedure has completed.");
             //}
         }

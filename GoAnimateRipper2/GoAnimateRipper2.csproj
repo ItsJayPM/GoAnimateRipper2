@@ -50,7 +50,7 @@
   </PropertyGroup>
   <PropertyGroup />
   <PropertyGroup>
-    <ApplicationIcon>favicon.ico</ApplicationIcon>
+    <ApplicationIcon>myicon.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup />
   <ItemGroup>
@@ -69,6 +69,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Managers\AssetManager.cs" />
+    <Compile Include="Managers\ConfigManager.cs" />
     <Compile Include="Managers\DecompManager.cs" />
     <Compile Include="Managers\EncryptionManager.cs" />
     <Compile Include="MainControl.cs">
@@ -82,12 +83,6 @@
     <Compile Include="Rippers\CCRipper.cs" />
     <Compile Include="Rippers\RipperBase.cs" />
     <Compile Include="Rippers\StandardRipper.cs" />
-    <EmbeddedResource Include="MainControl.en-US.resx">
-      <DependentUpon>MainControl.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="MainControl.en.resx">
-      <DependentUpon>MainControl.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="MainControl.resx">
       <DependentUpon>MainControl.cs</DependentUpon>
     </EmbeddedResource>
@@ -131,6 +126,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="favicon.ico" />
+    <Content Include="garipper.ico" />
+    <Content Include="myicon.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
