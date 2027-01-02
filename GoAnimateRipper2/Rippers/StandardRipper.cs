@@ -123,7 +123,7 @@ namespace GoAnimateRipper2
                         {
                             fileLocation = $"{themeId}\\charparts\\{libType}\\{libPath}.swf";
 
-                            await assetManager.DownloadAsset(fileLocation, false);
+                            downloadSuccess = await assetManager.DownloadAsset(fileLocation, false);
 
                             //Console.WriteLine($"Downloaded {actionId} for {charId}!");
                             if (downloadSuccess) mainControl.writeMessage($"Downloaded charpart '{libPath}.swf' (hands).");
@@ -140,7 +140,7 @@ namespace GoAnimateRipper2
                             await assetManager.DownloadAsset(fileLocation + "talk_happy.swf", mainControl.doDecryption);
                             await assetManager.DownloadAsset(fileLocation + "talk_happy_sync.swf", mainControl.doDecryption);
                             await assetManager.DownloadAsset(fileLocation + "talk_sad.swf", mainControl.doDecryption);
-                            await assetManager.DownloadAsset(fileLocation + "talk_sad_sync.swf", mainControl.doDecryption);
+                            downloadSuccess = await assetManager.DownloadAsset(fileLocation + "talk_sad_sync.swf", mainControl.doDecryption);
                             if (downloadSuccess) mainControl.writeMessage($"Downloaded charpart '{libPath}' (all mouth states).");
 
                         }
@@ -163,7 +163,7 @@ namespace GoAnimateRipper2
 
                 fileLocation = $"{themeId}\\sound\\{soundId}";
 
-                await assetManager.DownloadAsset(fileLocation, (mainControl.doDecryption && soundId.Contains(".swf")));
+                downloadSuccess = await assetManager.DownloadAsset(fileLocation, (mainControl.doDecryption && soundId.Contains(".swf")));
                 if (downloadSuccess) mainControl.writeMessage($"Downloaded sound '{soundId}'.");
                 foreach (var variant in variants)
                 {
@@ -185,7 +185,7 @@ namespace GoAnimateRipper2
                 var widgetThumb = widget.Attributes().Where(a => a.Name == "thumb").Single().Value;
                 fileLocation = $"{themeId}\\widget\\{widgetThumb}";
 
-                await assetManager.DownloadAsset(fileLocation, false);
+                downloadSuccess = await assetManager.DownloadAsset(fileLocation, false);
                 if (downloadSuccess) mainControl.writeMessage($"Downloaded widget thumbnail '{widgetThumb}'.");
                 mainControl.incrementProgressBar();
             }

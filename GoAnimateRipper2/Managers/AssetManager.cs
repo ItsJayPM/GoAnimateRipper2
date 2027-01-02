@@ -84,12 +84,18 @@ namespace GoAnimateRipper2
                 isSwf = false;
             }
 
+            bool isXml = true;
+            if (!path.ToLower().EndsWith(".xml"))
+            {
+                isXml = false;
+            }
+
             if (!mainControl.doDecompile && File.Exists(GetLocalPath(path)) && !mainControl.overwriteFiles)
             {
                 return false;
             }
 
-            if ((isSwf && mainControl.skipFlash) || (!isSwf && mainControl.skipNonFlash))
+            if ((isSwf && mainControl.skipFlash) || (!isSwf && !isXml && mainControl.skipNonFlash))
             {
                 return false;
             }
